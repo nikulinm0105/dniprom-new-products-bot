@@ -162,6 +162,12 @@ def telegram_send(product):
 
 
 def main():
+        telegram_send({
+        "name": "ТЕСТ БОТА Dnipro-M — перевірка повідомлень",
+        "price": "Тест",
+        "image": "",
+        "url": SITE_URL
+    })
     products = get_products()
     current_ids = set(products.keys())
 
