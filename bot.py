@@ -162,12 +162,31 @@ def telegram_send(product):
 
 
 def main():
-    telegram_send({
-        "name": "ТЕСТ БОТА Dnipro-M — перевірка повідомлень",
-        "price": "Тест",
-        "image": "",
-        "url": SITE_URL
-    })
+    products = get_products()
+    current_ids = set(products.keys())
+
+    if not STATE_FILE.exists():
+        STATE_FILE.write_text(
+            json.dumps(sorted(current_ids), ensure_ascii=False, indent=2),
+            encoding="utf-8"
+        )
+        print(f"Перший запуск: збережено {len(current_ids)} товарів. Повідомлень немає.")
+        return
+
+    old_ids = set(json.loads(STATE_FILE.read_text(encoding="utf-8")))
+    new_ids = current_ids - old_ids
+
+    for product_id in sorted(new_ids):
+        telegram_send(products[product_id])
+        print("Надіслано:", products[product_id]["name"])
+
+    STATE_FILE.write_text(
+        json.dumps(sorted(old_ids | current_ids), ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    print(f"Перевірка завершена. Нових товарів: {len(new_ids)}")
+
 
 if __name__ == "__main__":
     main()
