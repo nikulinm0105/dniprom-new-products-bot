@@ -163,13 +163,8 @@ def telegram_send(product):
 
 def main():
     products = get_products()
-
-    product = next(iter(products.values()))
-    telegram_send(product)
-    print("Тестове надсилання:", product["name"])
-    return
-
     current_ids = set(products.keys())
+
     if not STATE_FILE.exists():
         STATE_FILE.write_text(
             json.dumps(sorted(current_ids), ensure_ascii=False, indent=2),
