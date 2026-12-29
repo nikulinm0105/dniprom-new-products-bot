@@ -206,6 +206,8 @@ def telegram_send(product):
 def main():
     products = get_products()
     current_ids = set(products.keys())
+    
+    print(f"Усього знайдено товарів: {len(products)}")
 
     if not STATE_FILE.exists():
         STATE_FILE.write_text(
